@@ -8,7 +8,7 @@ A Python implementation of Chess and Checkers games with an AI opponent using th
 - Adjustable AI difficulty levels
 - Minimax algorithm with Alpha-Beta pruning for efficient AI decision making
 - Optional machine learning-based board evaluation
-- Simple graphical user interface using Pygame
+- Pygame settings menu, local two-player matches and optional clocks
 
 ## Requirements
 
@@ -33,16 +33,26 @@ python -m pip install pygame python-chess numpy scikit-learn
 
 ### Playing a Game
 
-To start a game, run the main.py script:
+Run `python main.py` to choose settings in the Pygame menu. To launch directly, pass **both** `--skip-menu` and `--game`. Without them, the settings menu opens and can replace your command-line choices.
 
 ```bash
-python main.py --game chess --difficulty 3
+# Single-player chess against the search engine
+python main.py --skip-menu --game chess --mode single --difficulty 3
+
+# Local checkers with five minutes per player
+python main.py --skip-menu --game checkers --mode two_player --time-control blitz
 ```
 
-Command-line options:
-- `--game`: Choose between 'chess' or 'checkers' (default: chess)
-- `--difficulty`: Set AI difficulty level from 1-5 (default: 3)
-- `--use-ml`: Use machine learning for board evaluation (if a trained model exists)
+| Option | Accepted values |
+| --- | --- |
+| `--game` | `chess`, `checkers` |
+| `--mode` | `single`, `two_player` |
+| `--difficulty` | Integers from 1 to 5 |
+| `--time-control` | `none`, `blitz`, `rapid`, `classical`, `esports`, `custom` |
+| `--custom-time` | Minutes per player when the clock is set to `custom` |
+| `--use-ml` | Request model evaluation with a trained model |
+
+The game requires a graphical display. No web service or API key is needed.
 
 ### Training the ML Model
 
@@ -60,7 +70,7 @@ Command-line options:
 
 - Click on a piece to select it
 - Click on a valid destination square to move the selected piece
-- The AI will automatically make its move after you
+- In single-player mode the AI responds after your move. In two-player mode, take turns on the same device.
 
 ## Project Structure
 
