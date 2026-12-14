@@ -1,5 +1,9 @@
 # AI Chess/Checkers Game
 
+**[Live demo · Explore minimax and alpha-beta pruning](https://umangvijay.github.io/ml-Projects/showcase/minimax/)**
+
+Adjust four hypothetical reply scores and see which move the search would choose. Launch the Pygame application below for full gameplay.
+
 A Python implementation of Chess and Checkers games with an AI opponent using the Minimax algorithm with Alpha-Beta pruning. The project also includes machine learning capabilities to train the evaluation function based on past game data.
 
 ## Features
